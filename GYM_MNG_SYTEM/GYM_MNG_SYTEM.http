@@ -1,0 +1,6 @@
+@GYM_MNG_SYTEM_HostAddress = http://localhost:5138
+
+GET {{GYM_MNG_SYTEM_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
