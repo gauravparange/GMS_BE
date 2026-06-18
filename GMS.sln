@@ -3,15 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34723.18
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GymManagement.Api", "GYM_MNG_SYTEM\GymManagement.Api.csproj", "{09096805-4013-4297-9BEB-281AD2D7D2D0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMS.Api", "GYM_MNG_SYTEM\GMS.Api.csproj", "{09096805-4013-4297-9BEB-281AD2D7D2D0}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GymManagement.Application", "GymManagement.Application\GymManagement.Application.csproj", "{A6FC5C5A-606B-444A-8EB2-E23F534B615F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMS.Application", "GymManagement.Application\GMS.Application.csproj", "{A6FC5C5A-606B-444A-8EB2-E23F534B615F}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GymManagement.Domain", "GymManagement.Domain\GymManagement.Domain.csproj", "{1FC6B124-C1B8-4962-B382-74D62A4EEBD3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMS.Domain", "GymManagement.Domain\GMS.Domain.csproj", "{1FC6B124-C1B8-4962-B382-74D62A4EEBD3}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GymManagement.Infrastructure", "GymManagement.Infrastructure\GymManagement.Infrastructure.csproj", "{E999E69E-5263-425E-A9F8-F230D9FB4C83}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMS.Infrastructure", "GymManagement.Infrastructure\GMS.Infrastructure.csproj", "{E999E69E-5263-425E-A9F8-F230D9FB4C83}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GymManagement.Persistence", "GymManagement.Persistence\GymManagement.Persistence.csproj", "{BCAB22E7-3A13-42DC-AB2E-3F2DC2511CA2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMS.Persistence", "GymManagement.Persistence\GMS.Persistence.csproj", "{BCAB22E7-3A13-42DC-AB2E-3F2DC2511CA2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
