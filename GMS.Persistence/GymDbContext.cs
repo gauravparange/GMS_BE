@@ -3,9 +3,9 @@
 
 namespace GymManagement
 {
-    public class GymDbContext : DbContext
+    public class GMSContext : DbContext
     {
-        public GymDbContext(DbContextOptions<GymDbContext> option) : base(option)
+        public GMSContext(DbContextOptions<GMSContext> option) : base(option)
         {
             
         }
@@ -19,7 +19,7 @@ namespace GymManagement
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(GMSContext).Assembly);
             base.OnModelCreating(modelBuilder);
         }
     }
