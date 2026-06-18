@@ -4,9 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GymManagement.Domain.Entities
+namespace GymManagement
 {
-    internal class Payment
+    public class Payment
     {
+        public int PaymentId { get; set; }
+        public int? SubscriptionId { get; set; }
+        public decimal? Amount { get; set; }
+        public decimal? PaymentMode { get; set; }
+        public DateTime? PaymentDate { get; set; }
+        public string? Notes { get; set; }
     }
 }
