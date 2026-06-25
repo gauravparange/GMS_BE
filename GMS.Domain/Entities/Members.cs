@@ -19,6 +19,7 @@ namespace GymManagement
         public string? Weight { get; set; }
         public DateTime? JoiningDate { get; set; }
         public string? Status { get; set; }
+        public bool? IsActive { get; set; }
        
     }
 }
