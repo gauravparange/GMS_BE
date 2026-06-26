@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GymManagement
+namespace GMS.Domain
 {
     public class MemberSubscription
     {
-        public int SubscriptionId { get; set; }
+        public int MemberSubscriptionId { get; set; }
         public int? MemberId { get; set; }
         public int? PlanId { get; set; }
         public DateTime? StartDate { get; set; }

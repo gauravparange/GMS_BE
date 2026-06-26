@@ -1,12 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using GMS.Domain;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace GymManagement.Persistence.Configuration
+namespace GMS.Persistence.Configuration
 {
-    internal class SubscriptionPlanConfiguration
+    public class SubscriptionPlanConfiguration : IEntityTypeConfiguration<SubscriptionPlans>
     {
+        public void Configure(EntityTypeBuilder<SubscriptionPlans> builder)
+        {
+            builder.ToTable("SubscriptionPlans");
+
+            builder.HasKey(sp => sp.PlanId);
+
+            builder.Property(sp => sp.PlanName)
+                   .HasMaxLength(100);
+
+            builder.Property(sp => sp.Amount)
+                   .HasColumnType("decimal(18,2)");
+
+            builder.Property(sp => sp.IsActive)
+                   .HasDefaultValue(true);
+        }
     }
 }

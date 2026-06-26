@@ -1,11 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using GMS.Domain;
 
 
-namespace GymManagement
+namespace GMS.Persistence
 {
-    public class GMSContext : DbContext
+    public class GymDbContext : DbContext
     {
-        public GMSContext(DbContextOptions<GMSContext> option) : base(option)
+        public GymDbContext(DbContextOptions<GymDbContext> option) : base(option)
         {
             
         }
@@ -19,7 +20,7 @@ namespace GymManagement
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(GMSContext).Assembly);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly);
             base.OnModelCreating(modelBuilder);
         }
     }
