@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
+using GMS.Domain.Interfaces;
+using GMS.Persistence.Repositories;
 
 namespace GMS.Persistence
 {
@@ -10,6 +12,9 @@ namespace GMS.Persistence
         {
             services.AddDbContext<GymDbContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+
+            services.AddScoped<IMemberRepository, MemberRepository>();
+            services.AddScoped<ISubscriptionRepository, SubscriptionRepository>();
 
             return services;
         }

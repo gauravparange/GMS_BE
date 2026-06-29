@@ -1,12 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using GMS.Domain;
+using GMS.Domain.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
-namespace GymManagement.Persistence.Repositories
+namespace GMS.Persistence.Repositories
 {
-    internal class MemberRepository
+    public class MemberRepository : GenericRepository<Members>, IMemberRepository
     {
+        public MemberRepository(GymDbContext context) : base(context)
+        {
+        }
+
+        public async Task<Members?> GetByMemberCodeAsync(string memberCode)
+        {
+            return await _dbSet
+                .FirstOrDefaultAsync(m => m.MemberCode == memberCode);
+        }
+
+        public async Task<bool> ExistsByMobileAsync(string mobile)
+        {
+            return await _dbSet
+                .AnyAsync(m => m.Mobile == mobile);
+        }
     }
 }

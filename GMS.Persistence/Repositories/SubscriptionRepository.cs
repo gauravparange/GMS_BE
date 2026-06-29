@@ -1,12 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using GMS.Domain;
+using GMS.Domain.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
-namespace GymManagement.Persistence.Repositories
+namespace GMS.Persistence.Repositories
 {
-    internal class SubscriptionRepository
+    public class SubscriptionRepository : GenericRepository<MemberSubscription>, ISubscriptionRepository
     {
+        public SubscriptionRepository(GymDbContext context) : base(context)
+        {
+        }
+
+        public async Task<IEnumerable<MemberSubscription>> GetByMemberIdAsync(int memberId)
+        {
+            return await _dbSet
+                .Where(ms => ms.MemberId == memberId)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<MemberSubscription>> GetActiveSubscriptionsAsync()
+        {
+            return await _dbSet
+                .Where(ms => ms.Status == "Active")
+                .ToListAsync();
+        }
     }
 }
