@@ -14,14 +14,15 @@ namespace GMS.API.Controller
             _memberService = memberService;
         }
 
+        [Route("GetMembers")]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var members = await _memberService.GetAllAsync();
             return Ok(members);
         }
-
-        [HttpGet("{id}")]
+        [Route("GetMembersById/{id}")]
+        [HttpGet]
         public async Task<IActionResult> GetById(int id)
         {
             var member = await _memberService.GetByIdAsync(id);
@@ -30,6 +31,7 @@ namespace GMS.API.Controller
         }
 
 
+        [Route("AddMember")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateMemberDto dto)
         {
@@ -37,16 +39,16 @@ namespace GMS.API.Controller
             return CreatedAtAction(nameof(GetById), new { id = created.MemberId }, created);
         }
 
-
-        [HttpPut("{id}")]
+        [Route("UpdateMember")]
+        [HttpPost]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateMemberDto dto)
         {
             var updated = await _memberService.UpdateAsync(id, dto);
             if (!updated) return NotFound();
             return NoContent();
         }
-
-        [HttpDelete("{id}")]
+        [Route("DeleteMemberById")]
+        [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _memberService.DeleteAsync(id);

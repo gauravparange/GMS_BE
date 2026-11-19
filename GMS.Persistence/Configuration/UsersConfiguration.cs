@@ -26,10 +26,6 @@ namespace GMS.Persistence.Configuration
 
             builder.Property(u => u.PasswordHash)
                    .HasMaxLength(500);
-
-            builder.Property(u => u.PasswordSalt)
-                   .HasMaxLength(500);
-
             builder.Property(u => u.IsActive)
                    .HasDefaultValue(true);
 
